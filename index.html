@@ -50,7 +50,7 @@ nav button.nb{color:var(--pk);font-weight:700}nav button.nb[aria-pressed=true]{b
 <dialog id="sh" aria-label="Details"></dialog>
 <script type="module">
 if('serviceWorker' in navigator&&location.protocol=='https:'||location.hostname=='127.0.0.1')navigator.serviceWorker?.register('sw.js').catch(()=>{});
-const CKEY='rw-guide-content',APPV='7';
+const CKEY='rw-guide-content',APPV='8';
 // Opens from the phone's stored copy, then looks for a newer app and offers a refresh.
 async function look(){try{const r=await fetch('./',{cache:'reload'});if(!r.ok)return;const t=await r.text(),m=t.match(/APPV='(\d+)'/);if(!m||+m[1]<+APPV)return;
  if('caches' in window)await (await caches.open('guide-shell')).put('./',new Response(t,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
@@ -106,7 +106,7 @@ function nextTalk(o){const n=TALK.filter(x=>x.d==o.d&&x.m>o.m&&x.m-o.m<=100).sor
 const hand=o=>{const h=nextTalk(o);return h?`<span class="mv${h.stay?' stay':''}">${E(h.t)}</span>`:''};
 const ptag=p=>p.me?'<span class="tag sp">Your party</span>':(met(p)?'<span class="tag g">✓ Met</span>':want(p)?'<span class="tag p">Try to meet</span>':'')+(note('p'+pk(p))?'<span class="tag">Has note</span>':'');
 function card(o){return `<button class="c" data-s="${o.n}"><b><span class="num">#${o.n}</span> ${E(o.h)}</b><span class="m">${E(o.r)}${o.mv?' (room changed)':''}</span>${spk(o)}${isMine(o)?`<span class="tag p">${o.pk?(o.pk[0]=='Both'?'Your plan':o.pk[0]+"'s plan"):'Added'}</span>`:o.ct?'<span class="tag">Close contender</span>':''}${o.star?'<span class="tag">Starred in binder</span>':''}${flag('s'+o.n)?'<span class="tag">Attended</span>':''}${note('s'+o.n)?'<span class="tag">Has note</span>':''}${isMine(o)?hand(o):''}</button>`}
-function pc(p){return `<button class="c${met(p)?' met':''}" data-p="${p.i}"><b>${E(p.full)}</b><span class="m">${E(p.b||p.c)}</span>${p.q?`<span class="tag">${p.q.map(x=>'#'+x.split('|')[0]).join(', ')}</span>`:''}${met(p)?'<span class="tag g">✓ Met</span>':''}${st.list==TRY&&p.w&&!met(p)?`<span class="m">For ${E(p.w[0])}: ${E(p.w[1])}</span>`:''}${note('p'+pk(p))?'<span class="tag">Has note</span>':''}${st.list&&p.l.find(x=>x[0]==st.list)?`<span class="m">${E(p.l.find(x=>x[0]==st.list)[1])}</span>`:''}</button>`}
+function pc(p){return `<button class="c${met(p)?' met':''}" data-p="${p.i}"><b>${E(p.full)}</b><span class="m">${E(p.b||p.c)}</span>${p.q?`<span class="tag">${p.q.map(x=>'#'+x.split('|')[0]).join(', ')}</span>`:''}${ptag(p)}${st.list==TRY&&p.w&&!met(p)?`<span class="m">For ${E(p.w[0])}: ${E(p.w[1])}</span>`:''}${st.list&&p.l.find(x=>x[0]==st.list)?`<span class="m">${E(p.l.find(x=>x[0]==st.list)[1])}</span>`:''}</button>`}
 const group=(L)=>{let h='',t='';L.forEach(o=>{const k=o.d+o.t;if(k!=t){const a=abs(o),c=a===slot(),n=et().a;h+=`<h2 class="tm${c?' nowh':''}" data-a="${a}">${st.d&&st.v=='s'?'':o.d+' '}${o.t}${c?`<small>${a<=n?'Now':'Next, '+(a-n<60?'in '+(a-n)+' min':a-n<1440?'in '+Math.floor((a-n)/60)+' h '+(a-n)%60+' min':'later')}</small>`:''}</h2>`;t=k}h+=card(o)});return h};
 const ORD=Object.keys(DT),srt=(a,b)=>ORD.indexOf(a.d)-ORD.indexOf(b.d)||a.m-b.m||a.n-b.n;
 const lab=m=>{const h=Math.floor(m/60);return (h%12||12)+':00 '+(h<12?'am':'pm')};
@@ -154,7 +154,10 @@ function paint(){const [k,id]=stack[stack.length-1];let h='';
  else{const p=D.p[id];h=`<h1>${E(p.full)}</h1><p class="k">${E(p.c.startsWith('(')?'Age '+p.c.slice(1,-1):p.c)}${p.old?'<br>Has attended before':'<br>First-timer'}</p>${fl('p'+pk(p),met(p)?'✓ Met':'Mark as met').replace('class="st"','class="st g"')} ${met(p)?'':`<button class="st" id="wt" data-w="${p.i}" aria-pressed="${want(p)}">${want(p)?'On try to meet list':'Add to try to meet'}</button>`}${pad('p'+pk(p),'Where you met, what you talked about, next step')}${p.b?`<p>${E(p.b)}</p>`:''}${p.c.startsWith('(')?'':`<p>${ext(p.u||'https://www.linkedin.com/search/results/people/?keywords='+encodeURIComponent(p.sq||p.n),p.u?(p.uq?'Likely LinkedIn profile, please check':'LinkedIn profile'):'Search LinkedIn')}${want(p)||met(p)?` &nbsp; ${ext('https://www.google.com/search?udm=2&q='+encodeURIComponent(p.gq||p.n),'Find a photo on Google')}`:''}</p>`}${p.w&&want(p)&&!met(p)?`<div class="box i"><strong>Try to meet, for ${E(p.w[0])}:</strong> ${E(p.w[1])}</div>`:''}${p.l.filter(x=>x[0]!='Already met'||flag('p'+pk(p))).map(x=>`<div class="box i"><strong>${E(x[0]=='Already met'?'Met':x[0])}:</strong> ${E(x[1])}</div>`).join('')}<h3>Sessions</h3>${p.q?p.q.map(x=>{const [n,m]=x.split('|'),o=S[n];return `<button class="c" data-s="${n}"><b><span class="num">#${n}</span> ${E(o.h)}</b><span class="m">${o.d} ${o.t}, ${E(o.r)}${m?' (moderator)':''}</span></button>`}).join(''):`<p class="k">Not listed ${D.full||'so far'}. Look for them at meals and in the lounges.</p>`}${p.p.length?'<h3>Here with</h3>'+p.p.map(i=>`<button class="c" data-p="${i}"><b>${E(D.p[i].full)}</b><span class="m">${E(D.p[i].b||D.p[i].c)}</span>${ptag(D.p[i])}</button>`).join(''):''}`}
  sh.innerHTML=`<div class="top"><button id="bk">${stack.length>1?'Back':''}</button><button id="nw2">Now</button><button id="xx">Close</button></div><div class="in">${h}</div>`;$('#bk').style.visibility=stack.length<2?'hidden':'visible';sh.scrollTop=0}
 function open_(k,id){stack.push([k,id]);if(!sh.open){sh.showModal();try{history.pushState({rw:1},'')}catch(e){}}paint()}
-function shut(){stack=[];if(sh.open)sh.close();render()}
+// Redraw the list behind an open page without losing your place in it.
+function redraw(){const c=[...document.querySelectorAll('#m .c')].find(e=>e.getBoundingClientRect().bottom>130),at=c&&c.getBoundingClientRect().top,k=c&&(c.dataset.p!=null?'[data-p="'+c.dataset.p+'"]':'[data-s="'+c.dataset.s+'"]');render();
+ if(!k)return;const fix=()=>{const e=document.querySelector('#m .c'+k);if(e)scrollBy(0,e.getBoundingClientRect().top-at)};fix();fix();requestAnimationFrame(()=>{fix();requestAnimationFrame(fix)})}
+function shut(){stack=[];if(sh.open)sh.close();redraw()}
 sh.addEventListener('cancel',e=>{e.preventDefault();back()});
 function back(){if(stack.length>1){stack.pop();paint()}else shut()}
 addEventListener('popstate',()=>{if(sh.open){if(stack.length>1){stack.pop();paint();try{history.pushState({rw:1},'')}catch(e){}}else shut()}});
@@ -168,8 +171,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(b.id=='bk')return back();if(b.id=='xx')return shut();
  if(b.id=='ad'){const o=S[stack[stack.length-1][1]];put('plan',o.n,!isMine(o));paint()}
  if(b.id=='nw2'){back0=null;return goNow()}
- if(b.id=='wt'){const p=D.p[+d.w];put('flags','w'+pk(p),!want(p));return paint()}
- if(b.id=='fg'){put('flags',d.i,!flag(d.i));return paint()}
+ if(b.id=='wt'){const p=D.p[+d.w];put('flags','w'+pk(p),!want(p));redraw();return paint()}
+ if(b.id=='fg'){put('flags',d.i,!flag(d.i));redraw();return paint()}
  if(b.id=='cpy')return copy();if(b.id=='rst')return $('#fi').click();
  if(b.id=='bkp'){dl('notes-'+stamp()+'.json','application/json',JSON.stringify(pure()));return msg('Backup sent to Downloads. Check that it arrived.')}});
 document.addEventListener('input',e=>{if(e.target.id!='np')return;const k=put('notes',e.target.dataset.i,e.target.value);$('#ns').textContent=k?'Saved':'Not saved on this phone'});
