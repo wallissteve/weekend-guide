@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>Weekend guide</title>
+<style>
+:root{--bg:#f3f6f7;--card:#fff;--ink:#14262e;--mut:#56686f;--line:#d5dfe2;--ac:#0b5c6b;--acs:#dcedf0;--pk:#9a3412;--pks:#fdeadd;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0e191d;--card:#17262b;--ink:#e8f0f2;--mut:#9fb2b8;--line:#2b3e45;--ac:#7fd0de;--acs:#17404a;--pk:#fdba8c;--pks:#4a2412}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,Roboto,sans-serif;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 14px}
+.wrap{max-width:760px;margin:0 auto}
+.srch{position:relative}.srch input{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 44px 0 14px}
+.srch button{position:absolute;right:2px;top:1px;width:44px;height:44px;border:0;background:none;font-size:20px;color:var(--mut)}
+.row{display:flex;gap:8px;margin-top:8px}.row select{flex:1;min-width:0;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 8px}
+.row select.on{border-color:var(--ac);background:var(--acs)}
+.seg{display:flex;gap:6px;margin-top:8px}.seg button{flex:1;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 4px}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+main{padding:0 14px}.cnt{color:var(--mut);font-size:14px;margin:12px 0 4px;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.cnt button{border:0;background:none;color:var(--ac);min-height:44px;text-decoration:underline}
+h2.tm{font-size:17px;margin:18px 0 8px}
+.c{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px}
+.c b{display:block;font-weight:600;overflow-wrap:anywhere}.c .m{display:block;color:var(--mut);font-size:14px;margin-top:3px}
+.num{color:var(--ac);font-weight:700;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font-size:13px;border-radius:6px;padding:2px 8px;margin:6px 6px 0 0;background:var(--acs);color:var(--ac)}.tag.p{background:var(--pks);color:var(--pk);font-weight:600}
+nav{position:fixed;inset:auto 0 0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{display:flex;max-width:760px;margin:0 auto}nav button{flex:1;height:60px;border:0;background:none;color:var(--mut);font-size:15px;border-top:3px solid transparent}
+nav button[aria-current=page]{color:var(--ac);font-weight:700;border-top-color:var(--ac)}
+#sh{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--bg);color:var(--ink)}
+#sh .top{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;padding:6px 10px;z-index:2}
+#sh .top button{border:0;background:none;color:var(--ac);min-width:72px;height:46px;font-weight:600}
+#sh .in{max-width:760px;margin:0 auto;padding:14px 16px 60px}
+#sh h1{font-size:23px;line-height:1.25;margin:4px 0 8px;overflow-wrap:anywhere;text-wrap:balance}#sh h3{font-size:16px;margin:22px 0 8px}
+.k{color:var(--mut)}.box{border-radius:10px;padding:10px 12px;background:var(--pks);color:var(--pk);margin:12px 0}.box.i{background:var(--acs);color:var(--ink)}
+.st{border:1px solid var(--ac);background:var(--card);color:var(--ac);border-radius:10px;min-height:46px;padding:0 16px;font-weight:600;margin-top:10px}
+.st[aria-pressed=true]{background:var(--ac);color:var(--bg)}
+.lk{border:0;background:var(--acs);color:var(--ac);border-radius:6px;padding:3px 8px;font-weight:600;min-height:32px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:0 14px}summary{padding:14px 0;font-weight:600;font-size:17px;cursor:pointer}
+blockquote{margin:10px 0;padding:12px 14px;background:var(--acs);border-radius:10px;font-size:18px;line-height:1.5}
+li{margin:6px 0}ul,ol{padding-left:22px}dl div{border-top:1px solid var(--line);padding:9px 0}dt{font-weight:600}dd{margin:3px 0 0}
+.np{width:100%;min-height:130px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:12px;font:inherit;line-height:1.5;resize:vertical;display:block}
+.nh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:20px}.nh label{font-weight:600}.nh span{font-size:14px;color:var(--mut)}
+.bt{display:flex;flex-wrap:wrap;gap:8px}.nw h2.tm{color:var(--pk)}.nowh{color:var(--pk)}.nowh small{font-weight:600;font-size:14px;margin-left:8px;background:var(--pks);border-radius:6px;padding:2px 8px}
+nav button.nb{color:var(--pk);font-weight:700}nav button.nb[aria-pressed=true]{background:var(--pks);border-top-color:var(--pk)}nav button small{display:block;font-size:12px;font-weight:500;line-height:1.1}
+.warn{background:var(--pks);color:var(--pk)}.nt{white-space:pre-wrap;overflow-wrap:anywhere}
+.boot header,.boot nav{display:none}</style></head><body class="boot">
+<header><div class="wrap"><div class="srch"><input id="q" type="search" autocomplete="off" aria-label="Search" placeholder=""><button id="qx" aria-label="Clear search" hidden>&times;</button></div><div id="f"></div></div></header>
+<main class="wrap" id="m"><h1>Weekend guide</h1><p>Choose the guide file on your phone. It is read here in your browser and is not sent anywhere. You only do this once.</p><button class="st" id="pick">Choose guide file</button><p id="bm" role="status"></p></main><input type="file" id="bf" accept=".html,text/html" hidden>
+<nav aria-label="Main"><div><button data-v="s">Sessions</button><button data-v="p">People</button><button class="nb" id="nowb" aria-pressed="false">Now<small id="clk"></small></button><button data-v="y">My plan</button><button data-v="n">Notes</button></div></nav>
+<dialog id="sh" aria-label="Details"></dialog>
+<script type="module">
+if('serviceWorker' in navigator&&location.protocol=='https:'||location.hostname=='127.0.0.1')navigator.serviceWorker?.register('sw.js').catch(()=>{});
+const CKEY='rw-guide-content';
+// A guide file holds one "const D={...}" line, a build number, and any notes saved inside it.
+function readGuide(t){const m=t.match(/^const D=(\{.*\})\s*$/m);if(!m)return null;let n=null;try{n=JSON.parse(new DOMParser().parseFromString(t,'text/html').getElementById('saved').textContent)}catch(e){}
+ return {b:+(t.match(/BUILD='(\d+)'/)||[0,0])[1],D:JSON.parse(m[1]),n}}
+const keep=g=>localStorage.setItem(CKEY,JSON.stringify({b:g.b,D:g.D}));
+let G=null,fresh=null;try{G=JSON.parse(localStorage.getItem(CKEY)||'null')}catch(e){}
+if(!G)G=await new Promise(res=>{const f=document.getElementById('bf'),b=document.getElementById('bm');document.getElementById('pick').onclick=()=>f.click();
+ f.onchange=async()=>{let g=null;try{g=readGuide(await f.files[0].text())}catch(e){}f.value='';if(!g){b.textContent='That is not a guide file. Choose the one that ends in .html.';return}
+  try{keep(g)}catch(e){b.textContent='This browser is not letting the page keep data. Check that you are not in an Incognito tab.';return}fresh=g.n;res(g)}});
+document.body.classList.remove('boot');
+const D=G.D;
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’]/g,"'").toLowerCase();
+const DN={Mon:'Monday, Dec 28',Tue:'Tuesday, Dec 29',Wed:'Wednesday, Dec 30',Thu:'Thursday, Dec 31',Fri:'Friday, Jan 1'},DT={Mon:[2026,11,28],Tue:[2026,11,29],Wed:[2026,11,30],Thu:[2026,11,31],Fri:[2027,0,1]};
+const S={};D.s.forEach(o=>{S[o.n]=o;o.k=N(['#'+o.n,o.h,o.r,o.x,o.T.join(' '),o.R.map(r=>r[1].map(x=>x[1]+' '+D.p[x[0]].n+' '+x[2]).join(' ')).join(' ')].join(' '))});
+D.p.forEach((p,i)=>{p.i=i;p.k2=N([p.full,p.c,p.b,p.k,p.l.map(x=>x.join(' ')).join(' ')].join(' '))});
+const KEY='rw-guide-data',BUILD=String(G.b);
+let db={plan:{},notes:{},flags:{},meta:{}},ok=false,prev=null;
+const merge=(A,B)=>{['plan','notes','flags'].forEach(k=>{for(const i in (B&&B[k]||{})){const x=B[k][i],y=A[k][i];if(x&&typeof x=='object'&&(!y||(x.u||0)>(y.u||0)))A[k][i]=x}});return A};
+const readLS=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}};
+const save=()=>{try{merge(db,readLS());localStorage.setItem(KEY,JSON.stringify(db));ok=!!localStorage.getItem(KEY)}catch(e){ok=false}return ok};
+if(fresh)merge(db,fresh);
+prev=readLS();if(prev){merge(db,prev);db.meta=prev.meta||{}}
+try{const o=JSON.parse(localStorage.getItem('rw-mine')||'{}');for(const n in o)if(!db.plan[n])db.plan[n]={v:o[n],u:1}}catch(e){}
+const pb=db.meta.build||'';db.meta={first:db.meta.first||Date.now(),opens:(db.meta.opens||0)+1,build:BUILD,pb};save();
+const put=(k,i,v)=>{db[k][i]={v,u:Date.now()};dirty=true;return save()};let dirty=false;
+const val=(k,i)=>db[k][i]?db[k][i].v:undefined;
+const et=()=>{const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=+x.value);return {a:Date.UTC(p.year,p.month-1,p.day)/6e4+p.hour*60+p.minute,k:Object.keys(DT).find(d=>DT[d][0]==p.year&&DT[d][1]==p.month-1&&DT[d][2]==p.day),m:p.hour*60+p.minute}};
+const abs=o=>Date.UTC(...DT[o.d])/6e4+o.m,clock=m=>{const h=Math.floor(m/60);return (h%12||12)+':'+String(m%60).padStart(2,'0')+(h<12?' am':' pm')};
+const SLOTS=[...new Set(D.s.filter(o=>!o.T.includes("Kids' camp")).map(abs))].sort((a,b)=>a-b);
+const slot=()=>{const n=et().a,i=SLOTS.findIndex(x=>x+45>n);return i<0?null:SLOTS[i]};
+const today=et().k;
+const st={v:'s',q:{s:'',p:'',y:'',n:''},d:today||'Tue',from:'',top:'',list:'',let:''};
+const hit=(k,q)=>N(q).split(/\s+/).filter(Boolean).every(w=>k.includes(w));
+const isMine=o=>{const v=val('plan',o.n);return v===undefined?!!o.pk:v};
+const DEF={s010:1,s013:1,s014:1,s017:1,s021:1};D.p.forEach(p=>{const m=p.l.find(x=>x[0]=='Already met');if(m)DEF['p'+pk(p)]=1});
+function pk(p){return p.full+'|'+(p.c[0]=='('?'':p.c)}
+const flag=i=>{const v=val('flags',i);return v===undefined?!!DEF[i]:v},note=i=>(val('notes',i)||'').trim();
+function card(o){return `<button class="c" data-s="${o.n}"><b><span class="num">#${o.n}</span> ${E(o.h)}</b><span class="m">${E(o.r)}${o.mv?' (room changed)':''}</span>${isMine(o)?`<span class="tag p">${o.pk?(o.pk[0]=='Both'?'Your plan':o.pk[0]+"'s plan"):'Added'}</span>`:o.ct?'<span class="tag">Close contender</span>':''}${o.star?'<span class="tag">Starred in binder</span>':''}${flag('s'+o.n)?'<span class="tag">Attended</span>':''}${note('s'+o.n)?'<span class="tag">Has note</span>':''}</button>`}
+function pc(p){return `<button class="c" data-p="${p.i}"><b>${E(p.full)}</b><span class="m">${E(p.b||p.c)}</span>${p.q?`<span class="tag">${p.q.map(x=>'#'+x.split('|')[0]).join(', ')}</span>`:''}${flag('p'+pk(p))?'<span class="tag">Met</span>':''}${note('p'+pk(p))?'<span class="tag">Has note</span>':''}${st.list&&p.l.find(x=>x[0]==st.list)?`<span class="m">${E(p.l.find(x=>x[0]==st.list)[1])}</span>`:''}</button>`}
+const group=(L)=>{let h='',t='';L.forEach(o=>{const k=o.d+o.t;if(k!=t){const a=abs(o),c=a===slot(),n=et().a;h+=`<h2 class="tm${c?' nowh':''}" data-a="${a}">${st.d&&st.v=='s'?'':o.d+' '}${o.t}${c?`<small>${a<=n?'Now':'Next, '+(a-n<60?'in '+(a-n)+' min':a-n<1440?'in '+Math.floor((a-n)/60)+' h '+(a-n)%60+' min':'later')}</small>`:''}</h2>`;t=k}h+=card(o)});return h};
+const ORD=Object.keys(DT),srt=(a,b)=>ORD.indexOf(a.d)-ORD.indexOf(b.d)||a.m-b.m||a.n-b.n;
+const lab=m=>{const h=Math.floor(m/60);return (h%12||12)+':00 '+(h<12?'am':'pm')};
+function filters(){const f=$('#f');$('.srch').hidden=st.v=='n'||st.v=='y';
+ if(st.v=='s'){const hs=[...new Set(D.s.filter(o=>!st.d||o.d==st.d).map(o=>Math.floor(o.m/60)*60))].sort((a,b)=>a-b);
+  f.innerHTML=`<div class="seg" role="group" aria-label="Day">${['',...ORD].map(d=>`<button data-d="${d}" aria-pressed="${st.d==d}">${d||'All'}</button>`).join('')}</div><div class="row"><select id="tm" aria-label="Time" class="${st.from!==''?'on':''}"><option value="">Any time</option>${hs.map(h=>`<option value="${h}" ${st.from===h?'selected':''}>${lab(h)}</option>`).join('')}</select><select id="tp" aria-label="Topic" class="${st.top?'on':''}"><option value="">All topics</option>${D.T.map(t=>`<option ${st.top==t?'selected':''}>${E(t)}</option>`).join('')}</select></div>`}
+ else if(st.v=='p'){const ls=[...new Set(D.p.map(p=>N(p.s)[0].toUpperCase()))].sort();f.innerHTML=`<div class="row"><select id="li" aria-label="Interest list" class="${st.list?'on':''}"><option value="">Everyone</option>${D.L.map(t=>`<option ${st.list==t?'selected':''}>${E(t)}</option>`).join('')}</select><select id="lt" aria-label="Surname letter" class="${st.let?'on':''}"><option value="">Any surname</option>${ls.map(t=>`<option ${st.let==t?'selected':''}>${t}</option>`).join('')}</select></div>`}
+ else f.innerHTML=`<strong style="font-size:19px">${st.v=='y'?'My plan':'Notes'}</strong>`}
+function render(){const q=st.q[st.v];$('#q').placeholder=st.v=='s'?'Search #, title, speaker, room':'Search name, job, city';$('#qx').hidden=!q;
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.v==st.v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));let h='';
+ if(st.v=='s'){const L=D.s.filter(o=>(!st.d||o.d==st.d)&&(st.from===''||Math.floor(o.m/60)*60==st.from)&&(!st.top||o.T.includes(st.top))&&hit(o.k,q)).sort(srt);const any=q||st.from!==''||st.top;
+  h=`<div class="cnt"><span>${L.length} session${L.length==1?'':'s'}${st.d?' on '+DN[st.d]:''}</span>${any?'<button id="cl">Clear filters</button>':''}</div>`+group(L)+(L.length?'':`<p>Nothing matches. ${st.d?'Try All days, or clear the filters.':'Try fewer words.'}</p>`)+(/Wed|Thu|Fri/.test(st.d)?'<p class="k">Only your assigned sessions are here so far.</p>':'')}
+ if(st.v=='p'){const L=D.p.filter(p=>(!st.list||p.l.some(x=>x[0]==st.list))&&(!st.let||N(p.s)[0].toUpperCase()==st.let)&&hit(p.k2,q)).sort((a,b)=>N(a.s).localeCompare(N(b.s))||N(a.n).localeCompare(N(b.n)));const M=L.slice(0,150);
+  h=`<div class="cnt"><span>${L.length} ${L.length==1?'person':'people'}</span>${q||st.list||st.let?'<button id="cl">Clear filters</button>':''}</div>`+M.map(pc).join('')+(L.length>150?`<p class="k">Showing the first 150. Search or pick a letter to see more.</p>`:'')+(L.length?'':'<p>No one matches. Try part of the name, or clear the filters.</p>')}
+ if(st.v=='y'){const L=D.s.filter(o=>isMine(o)&&(o.d!='Mon')).sort(srt);let d='';h='<p class="k">Suggested picks plus anything you add. Open a session to add or remove it.</p>';ORD.forEach(x=>{const G=L.filter(o=>o.d==x);if(G.length)h+=`<h2>${DN[x]}</h2>`+group(G).replace(new RegExp('tm">'+x+' ','g'),'tm">')})}
+ if(st.v=='n')h=notesView();
+ $('#m').innerHTML=h}
+function notesView(){const L=[];Object.keys(db.notes).forEach(i=>{if(!note(i))return;const o=i[0]=='s'?S[i.slice(1)]:D.p.find(p=>'p'+pk(p)==i);L.push([db.notes[i].u,i,o,i[0]=='s'?(o?'#'+o.n+' '+o.h:'Session #'+i.slice(1)):(o?o.full:i.slice(1).split('|')[0])])});L.sort((a,b)=>b[0]-a[0]);
+ const m=db.meta,when=new Date(m.first).toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'});
+ const stt=!ok?['warn','Saving is blocked here.','Notes will be lost when you close this page. Copy them before closing.']:m.opens<2?['','First open: not proven yet.','Close this tab completely, then open this page again. This box will tell you if your data came back.']:['i','Saving works.',`Data from ${when} came back. Opened ${m.opens} times.${m.pb&&m.pb!=BUILD?' It also carried over from version '+m.pb+' to '+BUILD+'.':''}`];
+ return `<h2>Your notes</h2>${L.length?L.map(x=>`<button class="c" ${x[2]?(x[1][0]=='s'?'data-s="'+x[2].n+'"':'data-p="'+x[2].i+'"'):''}><b>${E(x[3])}</b><span class="nt">${E(note(x[1]))}</span></button>`).join(''):'<p class="k">No notes yet. Open any session or person to write one.</p>'}
+ <h2>Keep your notes safe</h2><div class="box ${stt[0]}"><strong>${stt[1]}</strong> ${stt[2]}</div><div class="bt"><button class="st" id="cpy">Copy all notes</button><button class="st" id="bkp">Save backup file</button><button class="st" id="rst">Load a file</button></div><input type="file" id="fi" accept=".html,.json,.txt,text/html,application/json,text/plain" hidden><p id="msg" role="status"></p><p class="k">Load a file takes a newer guide or a notes backup. Your notes stay, and the newest version of each note is kept. Version ${BUILD}</p>
+ <h2>Talking points</h2>`+D.N.map(n=>`<details><summary>${E(n[0])}</summary>${n[1]}</details>`).join('')+'<p class="k">Names and discussions are private. Ask before quoting anyone.</p>'}
+const pure=()=>({plan:db.plan,notes:db.notes,flags:db.flags});
+const msg=t=>{const m=$('#msg');if(m)m.textContent=t};
+function dl(name,type,txt){const u=URL.createObjectURL(new Blob([txt],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);dirty=false}
+const stamp=()=>{const t=et();return (t.k||'').toLowerCase()+'-'+String(Math.floor(t.m/60)).padStart(2,'0')+String(t.m%60).padStart(2,'0')};
+function asText(){const o=['Weekend notes'];const A=D.s.filter(x=>flag('s'+x.n)).map(x=>'#'+x.n);const M=D.p.filter(p=>flag('p'+pk(p))).map(p=>p.n);if(A.length)o.push('Attended: '+A.join(', '));if(M.length)o.push('Met: '+M.join(', '));D.s.slice().sort(srt).forEach(x=>{const n=note('s'+x.n);if(n)o.push('\n#'+x.n+' '+x.h+' ('+x.d+' '+x.t+')\n'+n)});D.p.forEach(p=>{const n=note('p'+pk(p));if(n)o.push('\n'+p.n+'\n'+n)});return o.join('\n')}
+async function copy(){const t=asText();try{await navigator.clipboard.writeText(t);msg('Copied.')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();let k=false;try{k=document.execCommand('copy')}catch(x){}a.remove();msg(k?'Copied.':'Copying is blocked here. Use “Save backup file” instead.')}}
+function restore(t){let g=null,d=null;try{g=readGuide(t)}catch(e){}
+ if(g){if(g.n)merge(db,g.n);save();if(g.b<+BUILD)return msg('That guide is older than this one, so only its notes were added.');try{keep(g)}catch(e){return msg('There was no room to store the new guide.')}msg('Guide updated.');return setTimeout(()=>location.reload(),600)}
+ try{d=JSON.parse(t)}catch(e){}if(!d||!d.notes)return msg('No guide or notes found in that file.');const c=Object.keys(d.notes).filter(i=>d.notes[i].v).length;merge(db,d);save();render();msg('Loaded '+c+' note'+(c==1?'':'s')+'.')}
+let back0=null;
+function mark(){const b=$('#nowb'),t=et();$('#clk').textContent=clock(t.m);b.setAttribute('aria-pressed',!!back0)}
+function goNow(){if(back0){const o=back0;back0=null;stack=[];if(sh.open)sh.close();Object.assign(st,o.st);st.q={...o.q};$('#q').value=st.q[st.v];filters();render();if(o.open.length){stack=o.open;sh.showModal();paint()}else scrollTo(0,o.y);return mark()}
+ const a=slot();if(a==null){back0=null;return}
+ back0={st:{...st},q:{...st.q},y:scrollY,open:stack.slice()};stack=[];if(sh.open)sh.close();
+ st.v=st.v=='y'?'y':'s';st.q[st.v]='';$('#q').value='';st.from='';st.top='';const o=D.s.find(o=>abs(o)==a);if(st.v=='s')st.d=o.d;filters();render();jump(a);mark()}
+function jump(a){const hs=[...document.querySelectorAll('h2.tm[data-a]')],h=hs.find(x=>+x.dataset.a>=a);if(h)scrollTo(0,h.getBoundingClientRect().top+scrollY-$('header').offsetHeight-4)}
+const leave=()=>{back0=null;mark()};
+const sh=$('#sh');let stack=[];
+const pad=(i,l,f)=>`<div class="nh"><label for="np">Notes</label><span id="ns" role="status">${note(i)?'Saved':''}</span></div><textarea class="np" id="np" data-i="${E(i)}" placeholder="${l}">${E(val('notes',i)||'')}</textarea>`,fl=(i,a)=>`<button class="st" id="fg" data-i="${E(i)}" aria-pressed="${flag(i)}">${a}</button>`;
+function paint(){const [k,id]=stack[stack.length-1];let h='';
+ if(k=='s'){const o=S[id];h=`<p class="k">${DN[o.d]}, ${o.t}<br>${E(o.r)}</p><h1><span class="num">#${o.n}</span> ${E(o.h)}</h1>${o.mv?`<div class="box"><strong>Room changed.</strong> The binder says ${E(o.mv)}.</div>`:''}<button class="st" id="ad" aria-pressed="${isMine(o)}">${isMine(o)?'Remove from my plan':'Add to my plan'}</button> ${fl('s'+o.n,flag('s'+o.n)?'Attended':'Mark attended')}${pad('s'+o.n,'What stood out? Who should you follow up with?')}${o.pk?`<div class="box i"><strong>${o.pk[0]=='Both'?'Why it’s in your plan':'Picked for '+o.pk[0]}:</strong> ${E(o.pk[1])}</div>`:o.ct?`<div class="box i"><strong>Close contender:</strong> ${E(o.ct)}</div>`:''}${o.x?`<p>${E(o.x)}</p>`:''}${o.T.map(t=>`<span class="tag">${E(t)}</span>`).join('')}`+o.R.map(r=>`<h3>${E(r[0])}</h3>`+r[1].map(x=>{const p=D.p[x[0]];return `<button class="c" data-p="${x[0]}"><b>${E(x[1])}</b>${x[2]?`<span class="m">${E(x[2])}</span>`:''}<span class="m">${E(p.b||p.c)}</span></button>`}).join('')).join('')}
+ else{const p=D.p[id];h=`<h1>${E(p.full)}</h1><p class="k">${E(p.c.startsWith('(')?'Age '+p.c.slice(1,-1):p.c)}${p.old?'<br>Has attended before':'<br>First-timer'}</p>${fl('p'+pk(p),flag('p'+pk(p))?'Met':'Mark as met')}${pad('p'+pk(p),'Where you met, what you talked about, next step')}${p.b?`<p>${E(p.b)}</p>`:''}${p.l.map(x=>`<div class="box i"><strong>${E(x[0])}:</strong> ${E(x[1])}</div>`).join('')}<h3>Sessions</h3>${p.q?p.q.map(x=>{const [n,m]=x.split('|'),o=S[n];return `<button class="c" data-s="${n}"><b><span class="num">#${n}</span> ${E(o.h)}</b><span class="m">${o.d} ${o.t}, ${E(o.r)}${m?' (moderator)':''}</span></button>`}).join(''):'<p class="k">Not listed on Monday or Tuesday. Look for them at meals and in the lounges.</p>'}${p.p.length?'<h3>Here with</h3>'+p.p.map(i=>`<button class="c" data-p="${i}"><b>${E(D.p[i].full)}</b><span class="m">${E(D.p[i].b||D.p[i].c)}</span></button>`).join(''):''}`}
+ sh.innerHTML=`<div class="top"><button id="bk">${stack.length>1?'Back':''}</button><button id="nw2">Now</button><button id="xx">Close</button></div><div class="in">${h}</div>`;$('#bk').style.visibility=stack.length<2?'hidden':'visible';sh.scrollTop=0}
+function open_(k,id){stack.push([k,id]);if(!sh.open){sh.showModal();try{history.pushState({rw:1},'')}catch(e){}}paint()}
+function shut(){stack=[];if(sh.open)sh.close();render()}
+sh.addEventListener('cancel',e=>{e.preventDefault();back()});
+function back(){if(stack.length>1){stack.pop();paint()}else shut()}
+addEventListener('popstate',()=>{if(sh.open){if(stack.length>1){stack.pop();paint();try{history.pushState({rw:1},'')}catch(e){}}else shut()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.s)return S[d.s]&&open_('s',d.s);if(d.p)return open_('p',+d.p);
+ if(d.v){leave();st.v=d.v;$('#q').value=st.q[st.v];filters();render();return scrollTo(0,0)}
+ if('d' in d){leave();st.d=d.d;st.from='';filters();render();return scrollTo(0,0)}
+ if(b.id=='cl'){st.q[st.v]='';$('#q').value='';st.from='';st.top='';st.list='';st.let='';filters();return render()}
+ if(b.id=='nowb')return goNow();
+ if(b.id=='qx'){st.q[st.v]='';$('#q').value='';render();return $('#q').focus()}
+ if(b.id=='bk')return back();if(b.id=='xx')return shut();
+ if(b.id=='ad'){const o=S[stack[stack.length-1][1]];put('plan',o.n,!isMine(o));paint()}
+ if(b.id=='nw2'){back0=null;return goNow()}
+ if(b.id=='fg'){put('flags',d.i,!flag(d.i));return paint()}
+ if(b.id=='cpy')return copy();if(b.id=='rst')return $('#fi').click();
+ if(b.id=='bkp'){dl('notes-'+stamp()+'.json','application/json',JSON.stringify(pure()));return msg('Backup sent to Downloads. Check that it arrived.')}});
+document.addEventListener('input',e=>{if(e.target.id!='np')return;const k=put('notes',e.target.dataset.i,e.target.value);$('#ns').textContent=k?'Saved':'Not saved on this phone'});
+$('#q').addEventListener('input',e=>{leave();st.q[st.v]=e.target.value;render()});
+document.addEventListener('change',e=>{const t=e.target;if(t.id=='fi'){const f=t.files[0];if(f)f.text().then(restore,()=>msg('That file could not be read.'));t.value='';return}if(t.id=='tm')st.from=t.value===''?'':+t.value;else if(t.id=='tp')st.top=t.value;else if(t.id=='li')st.list=t.value;else if(t.id=='lt')st.let=t.value;else return;filters();render();scrollTo(0,0)});
+setInterval(mark,15e3);document.addEventListener('visibilitychange',()=>{if(!document.hidden){mark();if(!sh.open&&(st.v=='s'||st.v=='y')){const y=scrollY;render();scrollTo(0,y)}}});
+addEventListener('beforeunload',e=>{if(!ok&&dirty){e.preventDefault();e.returnValue=''}});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+filters();render();mark();
+</script></body></html>
