@@ -50,7 +50,7 @@ nav button.nb{color:var(--pk);font-weight:700}nav button.nb[aria-pressed=true]{b
 <dialog id="sh" aria-label="Details"></dialog>
 <script type="module">
 if('serviceWorker' in navigator&&location.protocol=='https:'||location.hostname=='127.0.0.1')navigator.serviceWorker?.register('sw.js').catch(()=>{});
-const CKEY='rw-guide-content',APPV='9';
+const CKEY='rw-guide-content',APPV='10';
 // Opens from the phone's stored copy, then looks for a newer app and offers a refresh.
 async function look(){try{const r=await fetch('./',{cache:'reload'});if(!r.ok)return;const t=await r.text(),m=t.match(/APPV='(\d+)'/);if(!m||+m[1]<+APPV)return;
  if('caches' in window)await (await caches.open('guide-shell')).put('./',new Response(t,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
@@ -85,7 +85,7 @@ const pb=db.meta.build||'';db.meta={first:db.meta.first||Date.now(),opens:(db.me
 const put=(k,i,v)=>{db[k][i]={v,u:Date.now()};dirty=true;return save()};let dirty=false;
 const val=(k,i)=>db[k][i]?db[k][i].v:undefined;
 const et=()=>{const p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=+x.value);return {a:Date.UTC(p.year,p.month-1,p.day)/6e4+p.hour*60+p.minute,k:Object.keys(DT).find(d=>DT[d][0]==p.year&&DT[d][1]==p.month-1&&DT[d][2]==p.day),m:p.hour*60+p.minute}};
-const abs=o=>Date.UTC(...DT[o.d])/6e4+o.m,clock=m=>{const h=Math.floor(m/60);return (h%12||12)+':'+String(m%60).padStart(2,'0')+(h<12?' am':' pm')};
+const abs=o=>Date.UTC(...DT[o.d])/6e4+o.m,clock=m=>{const h=Math.floor(m/60);return (h%12||12)+':'+String(m%60).padStart(2,'0')+(h%24<12?' am':' pm')};
 const SLOTS=[...new Set(D.s.filter(o=>!o.T.includes("Kids' camp")).map(abs))].sort((a,b)=>a-b);
 const slot=()=>{const n=et().a,i=SLOTS.findIndex(x=>x+45>n);return i<0?null:SLOTS[i]};
 const today=et().k;
@@ -109,7 +109,7 @@ function card(o){return `<button class="c" data-s="${o.n}"><b><span class="num">
 function pc(p){return `<button class="c${met(p)?' met':''}" data-p="${p.i}"><b>${E(p.full)}</b><span class="m">${E(p.b||p.c)}</span>${p.q?`<span class="tag">${p.q.map(x=>'#'+x.split('|')[0]).join(', ')}</span>`:''}${ptag(p)}${st.list==TRY&&p.w&&!met(p)?`<span class="m">For ${E(p.w[0])}: ${E(p.w[1])}</span>`:''}${st.list&&p.l.find(x=>x[0]==st.list)?`<span class="m">${E(p.l.find(x=>x[0]==st.list)[1])}</span>`:''}</button>`}
 const group=(L)=>{let h='',t='';L.forEach(o=>{const k=o.d+o.t;if(k!=t){const a=abs(o),c=a===slot(),n=et().a;h+=`<h2 class="tm${c?' nowh':''}" data-a="${a}">${st.d&&st.v=='s'?'':o.d+' '}${o.t}${c?`<small>${a<=n?'Now':'Next, '+(a-n<60?'in '+(a-n)+' min':a-n<1440?'in '+Math.floor((a-n)/60)+' h '+(a-n)%60+' min':'later')}</small>`:''}</h2>`;t=k}h+=card(o)});return h};
 const ORD=Object.keys(DT),srt=(a,b)=>ORD.indexOf(a.d)-ORD.indexOf(b.d)||a.m-b.m||a.n-b.n;
-const lab=m=>{const h=Math.floor(m/60);return (h%12||12)+':00 '+(h<12?'am':'pm')};
+const lab=m=>{const h=Math.floor(m/60);return (h%12||12)+':00 '+(h%24<12?'am':'pm')};
 function filters(){const f=$('#f');$('.srch').hidden=st.v=='n'||st.v=='y';
  if(st.v=='s'){const hs=[...new Set(D.s.filter(o=>!st.d||o.d==st.d).map(o=>Math.floor(o.m/60)*60))].sort((a,b)=>a-b);
   f.innerHTML=`<div class="seg" role="group" aria-label="Day">${['',...ORD].map(d=>`<button data-d="${d}" aria-pressed="${st.d==d}">${d||'All'}</button>`).join('')}</div><div class="row"><select id="tm" aria-label="Time" class="${st.from!==''?'on':''}"><option value="">Any time</option>${hs.map(h=>`<option value="${h}" ${st.from===h?'selected':''}>${lab(h)}</option>`).join('')}</select><select id="tp" aria-label="Topic" class="${st.top?'on':''}"><option value="">All topics</option>${D.T.map(t=>`<option ${st.top==t?'selected':''}>${E(t)}</option>`).join('')}</select></div>`}
